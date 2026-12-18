@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Operación Navidad: Salvemos la Despensa 2050</title>
+<meta name="claude:search" content="Escape room educativo navideño de Geografía e Historia para 3.º de ESO. Cinco misiones sobre alimentos de proximidad, paisajes agrarios, agricultura 4.0, ahorro de agua y menú sostenible; con pistas, puntuación, cronómetro y diploma final. Parecido a un juego de breakout o escape room digital.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+*{box-sizing:border-box}
+:root{--card:#fff;--ink:#1b2438;--soft:#eef3fb;--line:#c9d4ea;--red:#c62839;--gold:#f4b400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1c2740;--ink:#eaf0ff;--soft:#26345a;--line:#3b4d7d}}
+:root[data-theme="dark"]{--card:#1c2740;--ink:#eaf0ff;--soft:#26345a;--line:#3b4d7d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#0b2447,#1b4b6b 60%,#17633f)}
+.wrap{max-width:820px;margin:auto;padding:12px;position:relative}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stat{background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px;font-weight:700}
+#slots{display:flex;gap:6px}#slots b{width:34px;height:42px;display:grid;place-items:center;background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:8px;font-size:1.4rem}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;box-shadow:0 8px 24px #0006;animation:pop .4s}
+h1,h2{margin:.2em 0}.intro{background:var(--soft);padding:10px;border-radius:10px}.sub{margin:12px 0 6px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--gold);color:#222}.btn:disabled{opacity:.45;cursor:default}
+.mini{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{display:block;background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;margin:4px 0}
+.opt.on,.opt:has(input:checked){background:#ffe08a;border-color:var(--gold);color:#222}
+.tc.g4{background:#cfe8ff;color:#123}.tc.gs{background:#e5f0c8;color:#231}
+select,input[type=text],.code{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.x{border-color:var(--red)!important;background:#fde2e4!important;color:#222!important}
+.ph svg{width:100%;border-radius:10px;display:block;margin-bottom:6px}.ph select{width:100%}
+.fb{margin:12px 0;padding:10px;border-radius:10px;display:none}
+.fb.bad{display:block;background:#fde2e4;color:#7a1220;animation:shake .3s}.fb.ok{display:block;background:#d9f5e5;color:#0d5a34}.fb.hint{display:block;background:#fff4cc;color:#5c4500}
+.fb ul{margin:4px 0 0;padding-left:20px}.big{font-size:1.6rem}
+.code{font-size:2rem;letter-spacing:.5em;text-align:center;width:100%;margin:10px 0}
+.cert{border:4px double var(--gold);padding:16px;text-align:center;border-radius:12px;background:var(--soft);margin-top:12px}
+.f{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;opacity:.85;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style></head><body>
+<div class="wrap">
+<header><span class="stat">🎄 Despensa 2050</span><div id="slots"></div>
+<span><span class="stat">⭐ <span id="pts">0</span></span> <span class="stat">⏱ <span id="tm">00:00</span></span> <button class="mini" id="rb" onclick="rst()">🔄 Reiniciar</button></span></header>
+<main id="app"></main></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),DIG=[2,4,4,4,5];
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let S,tmr,A={},IT=[],N=0,T={},C3=[],rt;
+const V={
+b:`<svg viewBox="0 0 120 80" role="img" aria-label="Bocage"><rect width="120" height="80" fill="#cfe8ff"/><g stroke="#256d2a" stroke-width="3" stroke-linejoin="round"><path d="M0 28h34l6 18H0z" fill="#8fd06a"/><path d="M34 28h40l-4 18H40z" fill="#b6e07a"/><path d="M74 28h46v22H70z" fill="#6fbf5a"/><path d="M0 46h40l-4 16H0z" fill="#a4d96c"/><path d="M40 46h30l6 16H36z" fill="#7cc65e"/><path d="M70 50h50v30H76z" fill="#98d36a"/><path d="M0 62h36l-2 18H0z" fill="#6fbf5a"/><path d="M36 62h40l-2 18H34z" fill="#b6e07a"/></g><g fill="#1d5c25"><circle cx="34" cy="28" r="5"/><circle cx="74" cy="28" r="5"/><circle cx="40" cy="46" r="5"/><circle cx="70" cy="50" r="5"/></g></svg>`,
+i:`<svg viewBox="0 0 120 80" role="img" aria-label="Invernaderos"><rect width="120" height="80" fill="#cfe8ff"/><rect y="22" width="120" height="8" fill="#3b8bd4"/><path d="M0 40L30 24 60 36 90 22 120 34V80H0z" fill="#b9a27a"/><g fill="#fff" stroke="#9aa" stroke-width=".8"><path d="M4 62Q22 40 40 62z"/><path d="M44 62Q62 40 80 62z"/><path d="M84 62Q102 40 118 62z"/><path d="M14 78Q32 56 50 78z"/><path d="M58 78Q76 56 94 78z"/></g></svg>`,
+o:`<svg viewBox="0 0 120 80" role="img" aria-label="Openfield"><rect width="120" height="80" fill="#cfe8ff"/><rect y="28" width="120" height="52" fill="#e1c35a"/><rect y="28" width="70" height="26" fill="#9bcf53"/><rect x="70" y="54" width="50" height="26" fill="#d9a441"/><rect y="54" width="70" height="26" fill="#c9d95a"/><rect x="70" y="28" width="50" height="26" fill="#7fbf4a"/></svg>`,
+a:`<svg viewBox="0 0 120 80" role="img" aria-label="Arrozales en terrazas"><rect width="120" height="80" fill="#cfe8ff"/><path d="M-5 80V40Q30 6 60 14Q95 4 125 40V80z" fill="#5da24a"/><g fill="none" stroke="#5bc0de" stroke-width="3"><path d="M18 38Q60 14 102 38"/><path d="M10 50Q60 26 110 50"/><path d="M4 62Q60 38 116 62"/><path d="M0 74Q60 50 120 74"/></g></svg>`,
+h:`<svg viewBox="0 0 120 80" role="img" aria-label="Huerta mediterránea"><rect width="120" height="80" fill="#cfe8ff"/><path d="M0 34L25 18 50 30 80 14 120 34V80H0z" fill="#a9b58f"/><rect y="40" width="120" height="40" fill="#7bb661"/><g fill="#4f9a3f"><rect x="6" y="46" width="28" height="12" rx="2"/><rect x="40" y="46" width="30" height="12" rx="2"/><rect x="78" y="46" width="34" height="12" rx="2"/><rect x="6" y="64" width="40" height="12" rx="2"/><rect x="62" y="64" width="40" height="12" rx="2"/></g><path d="M0 60H120" stroke="#3b8bd4" stroke-width="3"/><circle cx="108" cy="38" r="9" fill="#2f7d32"/><g fill="#f59a1b"><circle cx="104" cy="36" r="2"/><circle cx="111" cy="40" r="2"/></g></svg>`};
+const O={j:'Jijona (Alicante)',c:'Islas Canarias',m:'Costa de Marfil (África)',v:'Valencia (L’Albufera)',n:'Nueva Zelanda (Oceanía)',a:'Castalla (Alicante)'};
+const F=[['Turrón','j'],['Plátano','c'],['Cacao','m'],['Arroz','v'],['Kiwi','n'],['Aceite de oliva','a']];
+const L=[['b','Bocage'],['i','Invernaderos de Almería'],['o','Openfield'],['a','Arrozales en terrazas'],['h','Huerta mediterránea']];
+const Q=[['El bocage, típico de climas oceánicos y lluviosos, se reconoce por…',['Parcelas pequeñas cerradas por setos y arboledas','Terrazas llenas de agua','Plásticos blancos sobre el terreno'],0],
+['¿Qué relieve tienen los arrozales en terrazas?',['Llanura totalmente plana','Montañoso: laderas transformadas en bancales','Dunas de desierto'],1],
+['¿Qué explica los invernaderos de Almería?',['Lluvias constantes y suelos helados','Mucho sol y poca lluvia: cultivo intensivo bajo plástico con riego','Nieve casi todo el año'],1],
+['Las parcelas del openfield son…',['Pequeñas y cerradas por setos','Escalonadas en bancales','Grandes, abiertas y sin cercas, con cultivo mecanizado'],2],
+['La huerta mediterránea se basa en…',['Secano sin aporte de agua','Regadío con acequias y parcelas pequeñas','Ganadería extensiva de montaña'],1]];
+const C0=[['Drones',1],['Sensores',1],['GPS',1],['Riego automatizado',1],['Trabajo manual',0],['Herramientas tradicionales',0],['Autoconsumo',0],['Tracción animal',0]];
+const MS=[
+{t:'🚚 Misión 1 · Los alimentos viajeros',i:'Los elfos han perdido las etiquetas de la despensa. Emparejad cada alimento con su lugar de origen y marcad después los productos más próximos a Castalla.',h:'Jijona y Castalla están en Alicante. Lo que viene de otros continentes no es de proximidad.',
+r(el){const OO=sh(Object.entries(O));el.innerHTML=F.map(([n],i)=>`<div class="row2"><span>${n}</span><select id="s${i}"><option value="">— origen —</option>${OO.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>`).join('')+'<p class="sub"><b>Marca los 3 productos más próximos a Castalla:</b></p><div class="grid">'+F.map(([n,k])=>`<label class="opt"><input type="checkbox" class="px" value="${k}"> ${n}</label>`).join('')+'</div>'},
+c(){let bad=0;F.forEach(([n,k],i)=>{const e=$('#s'+i),ok=e.value===k;e.classList.toggle('x',!ok);if(!ok)bad++});const p=[...document.querySelectorAll('.px')].filter(e=>e.checked).map(e=>e.value).sort().join('');const m=[];if(bad)m.push(`Hay ${bad} emparejamiento(s) incorrecto(s), marcados en rojo.`);if(p!=='ajv')m.push('Revisad los productos más próximos a Castalla: son exactamente 3.');return{ok:!m.length,msg:m.join('<br>')}}},
+{t:'🔍 Misión 2 · Safari de paisajes agrarios',i:'Los drones de Papá Noel han fotografiado cinco paisajes agrarios, pero se han mezclado. Identificad cada uno y responded a las preguntas del safari.',h:'Setos cerrando parcelas: bocage. Plástico blanco: Almería. Terrazas con agua: arrozales. Parcelas enormes sin cercas: openfield.',
+r(el){const OP=sh(L);el.innerHTML='<div class="grid">'+L.map(([k])=>`<div class="ph">${V[k]}<select id="p${k}"><option value="">¿Qué paisaje es?</option>${OP.map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></div>`).join('')+'</div>'+Q.map((q,i)=>`<p class="sub"><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')).join('')},
+c(){let bad=0,qb=0;L.forEach(([k])=>{const e=$('#p'+k),ok=e.value===k;e.classList.toggle('x',!ok);if(!ok)bad++});Q.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(!v||+v.value!==q[2])qb++});const m=[];if(bad)m.push(`Hay ${bad} paisaje(s) mal identificado(s), marcados en rojo.`);if(qb)m.push(`Revisad ${qb} pregunta(s) sobre clima, relieve, parcelas o cultivo.`);return{ok:!m.length,msg:m.join('<br>')}}},
+{t:'🤖 Misión 3 · Agricultura del futuro',i:'El Polo Norte mezcla herramientas de hoy y de ayer. Clasificad cada tarjeta como agricultura 4.0 o agricultura de subsistencia.',h:'¿Usa tecnología y datos (4.0) o trabajo humano y animal para alimentar a la propia familia (subsistencia)?',
+r(el){T={};C3=sh(C0);r3()},
+c(){if(Object.keys(T).length<8)return{ok:0,msg:'Clasificad las 8 tarjetas.'};const bad=C3.filter(([n,v],i)=>T[i]!==v).length;return{ok:!bad,msg:`Hay ${bad} tarjeta(s) mal clasificada(s).`}}},
+{t:'💧 Misión 4 · Emergencia hídrica',i:'La granja del Polo Norte sufre una sequía. Seleccionad las 4 medidas adecuadas para ahorrar agua.',h:'Buscad medidas que den agua justo donde y cuando hace falta, o que aprovechen agua que ya existe.',
+r(el){mp(el,[['Sensores de humedad',1],['Riego continuo sin control',0,'malgasta agua aunque el suelo ya esté húmedo.'],['Riego por goteo',1],['Reutilización segura de agua tratada',1],['Riego durante las horas de mayor evaporación',0,'con el calor, gran parte del agua se evapora antes de llegar a las plantas.'],['Recogida de agua de lluvia',1]],4)},c:()=>mc()},
+{t:'🍽️ Misión 5 · El menú navideño sostenible',i:'La cena de Nochebuena debe ser de proximidad. Seleccionad los 5 productos adecuados para el menú.',h:'Proximidad es producido cerca de Castalla, en la Comunitat Valenciana. Cuidado con los productos de otros continentes.',
+r(el){mp(el,[['Turrón de Jijona',1],['Naranjas valencianas',1],['Almendras de la Foia de Castalla',1],['Aceite de oliva de Castalla',1],['Espárragos de Perú',0,'viaja miles de kilómetros, no es de proximidad.'],['Cerezas de Chile',0,'viene de otro continente, con un transporte muy largo.'],['Chocolate elaborado con cacao de Ghana',0,'el cacao procede de África, muy lejos de Castalla.'],['Alcachofas de la Comunitat Valenciana',1]],5)},c:()=>mc()}];
+function mp(el,items,n){IT=sh(items);N=n;A={};el.innerHTML=`<p class="sub">Elegid ${n}. Seleccionadas: <b id="cn">0</b>/${n}</p><div class="grid">`+IT.map((x,i)=>`<button class="opt" id="o${i}" onclick="tg(${i})">${x[0]}</button>`).join('')+'</div>'}
+function tg(i){if(A[i])delete A[i];else if(Object.keys(A).length<N)A[i]=1;else return fbk(`Ya tenéis ${N}. Quitad una para cambiar.`);IT.forEach((_,j)=>$('#o'+j).classList.toggle('on',!!A[j]));$('#cn').textContent=Object.keys(A).length;fbk('')}
+function mc(){const s=Object.keys(A).map(Number);if(s.length<N)return{ok:0,msg:`Elegid exactamente ${N} opciones.`};const bad=s.filter(i=>!IT[i][1]);return{ok:!bad.length,msg:`${bad.length} elección(es) no adecuada(s):<ul>${bad.map(i=>`<li><b>${IT[i][0]}</b>: ${IT[i][2]}</li>`).join('')}</ul>`}}
+function r3(){$('#ch').innerHTML='<p class="sub">Pulsad un botón en cada tarjeta para clasificarla.</p><div class="grid">'+C3.map(([n],i)=>`<div class="opt tc ${T[i]===undefined?'':T[i]?'g4':'gs'}"><b>${n}</b><div class="row"><button class="mini" onclick="st(${i},1)">🤖 4.0</button><button class="mini" onclick="st(${i},0)">🌾 Subsistencia</button></div></div>`).join('')+'</div>'}
+function st(i,v){T[i]=v;r3()}
+function fbk(m,c){const f=$('#fb');if(!f)return;f.className='fb '+(m?(c||'bad'):'');f.innerHTML=m}
+function head(){$('#pts').textContent=S.pts;$('#slots').innerHTML=[0,1,2,3,4].map(i=>`<b>${S.code[i]??'?'}</b>`).join('')}
+function init(){clearInterval(tmr);S={team:'',pts:0,m:0,hint:[0,0,0,0,0],code:[],t0:0,t:0};$('#tm').textContent='00:00';head();
+app.innerHTML=`<section class="card"><h1>🎄 Operación Navidad</h1><h2>¡Salvemos la Despensa 2050!</h2><p class="intro">Año 2050. Una emergencia climática ha bloqueado la despensa navideña del Polo Norte y Papá Noel necesita un equipo de expertos en Geografía. Superad cinco misiones, reunid las cinco cifras del código secreto y abrid la despensa.</p><p>⏱ 35-40 minutos · 💡 Cada pista cuesta 5 puntos · 🏆 Máximo 85 puntos</p><input type="text" id="tn" placeholder="Nombre del equipo" maxlength="30"> <button class="btn" onclick="go()">🚀 ¡Empezar!</button></section>`;snow(24,'❄',9)}
+function go(){S.team=esc($('#tn').value.trim()||'Equipo Elfo');S.t0=Date.now();tmr=setInterval(()=>{S.t=Math.floor((Date.now()-S.t0)/1000);$('#tm').textContent=fmt(S.t)},1000);mission()}
+function mission(){const M=MS[S.m];app.innerHTML=`<section class="card"><div class="stat" style="background:var(--soft)">Misión ${S.m+1} de 5</div><h2>${M.t}</h2><p class="intro">${M.i}</p><div id="ch"></div><div id="fb" class="fb"></div><div class="row"><button id="bc" class="btn" onclick="chk()">✅ Comprobar</button><button id="bh" class="btn alt" onclick="hint()">💡 Pista (−5 pts)</button></div></section>`;M.r($('#ch'));scrollTo(0,0)}
+function hint(){S.hint[S.m]=1;$('#bh').textContent='💡 Pista usada';fbk('💡 '+MS[S.m].h,'hint')}
+function chk(){const r=MS[S.m].c();r.ok?win():fbk(r.msg)}
+function win(){const M=S.m,g=S.hint[M]?10:15;S.pts+=g;S.code.push(DIG[M]);head();$('#bc').disabled=$('#bh').disabled=true;$('#ch').style.pointerEvents='none';fbk(`🎉 ¡Misión superada! Cifra del código: <b class="big">${DIG[M]}</b> · +${g} puntos`,'ok');snow(14,'⭐',5);
+const b=document.createElement('button');b.className='btn';b.textContent=M<4?'➡️ Siguiente misión':'🔐 Abrir la despensa';b.onclick=()=>{S.m++;M<4?mission():fin()};$('#bc').parentNode.append(b)}
+function fin(){app.innerHTML=`<section class="card"><h2>🔐 La puerta de la despensa</h2><p class="intro">Ya tenéis las cinco cifras. Introducid el código secreto para abrir la Despensa 2050.</p><input id="ci" class="code" inputmode="numeric" maxlength="5" placeholder="·····"><div id="fb" class="fb"></div><button class="btn" onclick="unlock()">🔓 Abrir</button></section>`}
+function unlock(){if($('#ci').value.trim()!=='24445')return fbk('El código no es correcto. Repasad las cifras que habéis conseguido, en orden de misión.');clearInterval(tmr);S.pts+=10;head();
+app.innerHTML=`<section class="card" style="text-align:center"><h1>🎄 ¡MISIÓN CUMPLIDA!</h1><h2>¡Habéis salvado la Navidad!</h2><p>Gracias a vuestros conocimientos sobre agricultura, paisajes agrarios y consumo responsable, la Despensa 2050 vuelve a estar abierta.</p><h2>🏆 GUARDIANES DE LA DESPENSA SOSTENIBLE</h2><div class="cert"><div style="font-size:3rem">🎅🎁🌟</div><p>Diploma digital de reconocimiento</p><h2>${S.team}</h2><p>Puntuación final: <b>${S.pts} / 85</b><br>Tiempo empleado: <b>${fmt(S.t)}</b><br>Pistas usadas: <b>${S.hint.reduce((a,b)=>a+b)}</b></p><p>Guardianes de la Despensa Sostenible · Navidad 2050</p></div><p class="sub">Haced una captura de pantalla para guardar vuestro diploma.</p><button class="btn" onclick="init()">🔄 Jugar de nuevo</button></section>`;snow(50,'🎉',4);snow(20,'🎄',6)}
+function rst(){const b=$('#rb');if(b.dataset.s){clearTimeout(rt);b.dataset.s='';b.textContent='🔄 Reiniciar';return init()}b.dataset.s=1;b.textContent='¿Seguro? Pulsa otra vez';rt=setTimeout(()=>{b.dataset.s='';b.textContent='🔄 Reiniciar'},3500)}
+function snow(n,ch,d){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='f';e.textContent=ch;e.style.left=Math.random()*100+'vw';e.style.fontSize=(12+Math.random()*16)+'px';e.style.animationDuration=(d+Math.random()*6)+'s';e.style.animationDelay=Math.random()*3+'s';document.body.append(e);setTimeout(()=>e.remove(),(d+10)*1000)}}
+init();
+</script></body></html>
